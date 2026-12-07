@@ -133,6 +133,44 @@ function hijriAge(birth,today){
   if(months<0)return {y:0,m:0,d:0};
   return {y:Math.floor(months/12),m:months%12,d:days};
 }
+  function ageForm(){
+ const hy=hijriParts(new Date()).y;
+ const months=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+ return `
+ <div class="field"><label>نوع التقويم</label>
+ <select id="ageCalendar" onchange="toggleAgeCalendar()">
+ <option value="gregory">ميلادي</option>
+ <option value="hijri">هجري - أم القرى</option>
+ </select></div>
+ <div id="ageGreg">${dateField('dob','تاريخ الميلاد')}</div>
+ <div id="ageHijri" class="hidden">
+ <div class="field"><label>اليوم الهجري</label>
+ <select id="hDay">${Array.from({length:30},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div>
+ <div class="field"><label>الشهر الهجري</label>
+ <select id="hMonth">${months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></div>
+ <div class="field"><label>السنة الهجرية</label>
+ <select id="hYear">${Array.from({length:201},(_,i)=>1300+i).map(y=>`<option value="${y}" ${y===hy?'selected':''}>${y}</option>`).join('')}</select></div>
+ </div>
+ <button class="btn" onclick="calcAge()">احسب عمري</button>
+ <div id="res"></div>`;
+}
+function toggleAgeCalendar(){
+ const h=val('ageCalendar')==='hijri';
+ $('#ageGreg').classList.toggle('hidden',h);
+ $('#ageHijri').classList.toggle('hidden',!h);
+}
+function hijriToGregorian(y,m,d){
+ const days=(y-1)*354.367+(m-1)*29.53059+d-1;
+ const guess=new Date(Date.UTC(622,6,19)+days*86400000);
+ guess.setHours(12,0,0,0);
+ for(let i=-45;i<=45;i++){
+  const candidate=new Date(guess);
+  candidate.setDate(candidate.getDate()+i);
+  const p=hijriParts(candidate);
+  if(p.y===y&&p.m===m&&p.d===d)return candidate;
+ }
+ return null;
+                      }
 function calcAge(){
   let d=parseDate(val('dob'));if(!d)return $('#res').innerHTML=out('يرجى إدخال تاريخ الميلاد.');
   let now=new Date();now.setHours(12,0,0,0);
