@@ -100,7 +100,7 @@ function daysBetween(a,b){return Math.round((b-a)/86400000)}
 function out(t){return `<div class="result">${t}</div>`}
 const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 const tools={
-age:()=>`${dateField('dob','تاريخ الميلاد') }<button class="btn" onclick="calcAge()">احسب عمري</button><div id="res"></div>`,
+age:()=>ageForm(),
 convert:()=>`<div class="field"><label>نوع التاريخ المدخل</label><select id="calType"><option value="gregory">ميلادي</option><option value="islamic-umalqura">هجري (أم القرى)</option></select></div><div class="field"><label>التاريخ</label><input id="convDate" type="date" value="${today()}"></div><button class="btn" onclick="convertDate()">تحويل التاريخ</button><div id="res"></div><p class="muted">يعتمد عرض التاريخ الهجري على تقويم أم القرى المتاح في المتصفح.</p>`,
 between:()=>`${dateField('d1','التاريخ الأول')}${dateField('d2','التاريخ الثاني')}<button class="btn" onclick="calcBetween(true)">احسب الفرق</button><div id="res"></div>`,
 countdown:()=>`${dateField('target','اختر الموعد') }<div class="field"><label>اسم المناسبة (اختياري)</label><input id="eventName" placeholder="مثلاً: الإجازة"></div><button class="btn" onclick="calcCountdown()">ابدأ الحساب</button><div id="res"></div>`,
