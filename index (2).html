@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a35">
+<meta name="description" content="وقتي — أدوات الوقت والتاريخ والعمر في مكان واحد.">
+<title>وَقْتي | أدوات الوقت والتاريخ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2369d5e8'/%3E%3Cstop offset='1' stop-color='%239275f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23101a35'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M32 19v14l10 6' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--navy:#101a35;--navy2:#17264a;--blue:#5795ff;--cyan:#69d5e8;--purple:#9275f5;--ink:#17213b;--muted:#75809a;--bg:#f4f7fc;--card:#fff;--line:#e8edf6;--shadow:0 14px 40px #17264a12}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}
+.hero{background:radial-gradient(circle at 12% 18%,#426edb55,transparent 30%),radial-gradient(circle at 90% 0%,#8a6bf655,transparent 28%),linear-gradient(120deg,#101a35,#1c3264);color:white;padding:25px max(20px,calc((100% - 1160px)/2)) 58px;position:relative;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:auto}.brand{display:flex;align-items:center;gap:10px;font-size:27px;font-weight:700;letter-spacing:.2px}.brand span{color:var(--cyan)}
+.logo-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#69d5e8,#9275f5);box-shadow:0 7px 22px #050d2555}
+.logo-mark svg{width:27px;height:27px}
+.brand-name{display:flex;align-items:baseline;gap:2px}.brand-name em{font-style:normal;color:#69d5e8}
+.navtag{font-size:13px;color:#d4e0ff;background:#ffffff16;border:1px solid #ffffff24;padding:8px 14px;border-radius:30px}
+.hero-content{max-width:1160px;margin:48px auto 0}.eyebrow{color:#9bdbea;font-size:13px;font-weight:600}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:12px 0}.hero p{color:#d2dcf3;margin:0;max-width:560px;line-height:1.9}.search-wrap{margin-top:26px;max-width:570px;position:relative}.search-wrap input{width:100%;border:0;border-radius:15px;padding:16px 48px 16px 18px;outline:none;box-shadow:0 10px 30px #08132b35}.search-wrap span{position:absolute;right:17px;top:13px;font-size:21px;color:#63708b}
+main{max-width:1160px;margin:-25px auto 60px;padding:0 20px;position:relative}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:35px}.quick-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px}.quick-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#edf3ff;font-size:22px}.quick-card strong{display:block;font-size:15px}.quick-card small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:32px 0 16px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.count{font-size:12px;color:#66738f;background:#e9eef8;padding:6px 10px;border-radius:20px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.tool{background:white;border:1px solid var(--line);border-radius:18px;padding:19px;text-align:right;min-height:145px;transition:.2s;box-shadow:0 5px 20px #17264a08}.tool:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cbd9f6}.tool .ico{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:13px;background:linear-gradient(135deg,#edf3ff,#f2edff)}.tool b{font-size:15px}.tool p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+.ad{margin:32px 0;border:1px solid #e1e8f4;background:linear-gradient(135deg,#fff,#f5f8ff);border-radius:16px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#8995ad;font-size:12px;position:relative;overflow:hidden}
+.ad:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--cyan),var(--purple))}
+.ad-label{font-size:10px;letter-spacing:1.5px;color:#a5aec0}
+.ad strong{font-size:14px;font-weight:600;color:#687792}
+.ad small{font-size:11px;color:#a0aabe}
+
+footer{text-align:center;color:#8a94a9;padding:25px;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#0c1732a8;z-index:10;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:white;border-radius:22px;width:min(100%,560px);max-height:88vh;overflow:auto;padding:24px;box-shadow:0 25px 80px #0004}.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.dialog h3{margin:0;font-size:22px}.close{border:0;background:#f0f3f9;border-radius:10px;width:36px;height:36px;font-size:20px;color:#53617b}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:#596681;font-weight:600}.field input,.field select{width:100%;padding:12px;border:1px solid #dfe5ef;border-radius:11px;background:#fff;outline:none;color:#1a2540}.field input:focus,.field select:focus{border-color:#6d9cff;box-shadow:0 0 0 3px #6d9cff20}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:11px;background:linear-gradient(110deg,#427de9,#7665e9);color:white;padding:12px 18px;font-weight:600;margin-top:8px}.btn.secondary{background:#edf2fc;color:#33466c}.result{background:linear-gradient(135deg,#eff5ff,#f4f0ff);border:1px solid #e1e9fb;border-radius:15px;padding:16px;margin-top:15px;line-height:1.9;color:#25385f}.result strong{color:#315ec2}.bigtime{font-size:36px;font-weight:700;letter-spacing:1px;text-align:center;padding:15px;color:#315ec2;direction:ltr}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+@media(max-width:850px){.tools{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.hero{padding:20px 18px 52px}.hero-content{margin-top:36px}.quick{grid-template-columns:1fr 1fr}.quick-card{padding:12px}.quick-card:last-child{display:none}.tools{grid-template-columns:repeat(2,1fr);gap:10px}.tool{padding:15px;min-height:137px}.section-head h2{font-size:19px}.row{grid-template-columns:1fr}.dialog{padding:19px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav>
+<div class="brand">
+  <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#101a35" stroke-width="2.6"/><path d="M16 8.5V16l6 3.8" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.5v2M28.5 16h-2M5.5 16h-2" stroke="#101a35" stroke-width="2" stroke-linecap="round"/></svg></span>
+  <span class="brand-name">وَقْتي<em>.</em></span>
+</div>
+<div class="navtag">وقتك… بتنظيم أسهل</div>
+</nav>
+<div class="hero-content"><div class="eyebrow">وقتك… صار أسهل</div><h1>كل أدوات الوقت<br>في مكان واحد</h1><p>احسب عمرك، حوّل التواريخ، نظّم وقتك وتابع مواعيدك بسهولة — أدوات مجانية وسريعة تعمل مباشرة.</p>
+<div class="search-wrap"><span>⌕</span><input id="search" placeholder="ابحث عن أداة… مثل حاسبة العمر" autocomplete="off"></div></div>
+</header>
+<main>
+<div class="quick">
+<div class="quick-card"><div class="quick-icon">🎂</div><div><strong id="todayDate">اليوم</strong><small>التاريخ الميلادي</small></div></div>
+<div class="quick-card"><div class="quick-icon">🌙</div><div><strong id="hijriDate">—</strong><small>التاريخ الهجري</small></div></div>
+<div class="quick-card"><div class="quick-icon">🕒</div><div><strong id="liveClock">—</strong><small>الوقت الآن</small></div></div>
+</div>
+<div class="section-head"><div><h2>أدوات العمر والتاريخ</h2><p>اعرف التواريخ والفترات بدقة وسهولة</p></div><span class="count">6 أدوات</span></div>
+<div class="tools" id="dateTools"></div>
+<div class="ad" aria-label="المساحة الإعلانية الأولى">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <strong>مساحة إعلانية ١</strong>
+  <small>يمكن إضافة شفرة Google AdSense هنا بعد الموافقة</small>
+</div>
+<div class="section-head"><div><h2>أدوات الساعة والوقت</h2><p>أدوات تساعدك على تنظيم وقتك</p></div><span class="count">8 أدوات</span></div>
+<div class="tools" id="timeTools"></div>
+<div class="ad" aria-label="المساحة الإعلانية الثانية">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <strong>مساحة إعلانية ٢</strong>
+  <small>يمكن إضافة شفرة Google AdSense هنا بعد الموافقة</small>
+</div>
+</main>
+<footer>© 2026 وَقْتي — وقتك يستحق التنظيم</footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3 id="modalTitle">الأداة</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<script>
+const dateItems=[
+['age','🎂','حاسبة العمر','احسب عمرك بالهجري والميلادي'],
+['convert','🌙','تحويل التاريخ','حوّل بين التاريخ الهجري والميلادي'],
+['between','🗓️','الفرق بين تاريخين','احسب السنوات والأشهر والأيام'],
+['countdown','⏳','العد التنازلي لموعد','كم تبقى على مناسبتك؟'],
+['days','📅','حاسبة الأيام','عدد الأيام بين تاريخين'],
+['birthday','🎈','موعد عيد الميلاد','اعرف موعد عيد ميلادك القادم']];
+const timeItems=[
+['clock','🕒','الساعة الرقمية','عرض الوقت الحالي مباشرة'],
+['timer','⏱️','المؤقت التنازلي','اضبط مؤقتًا بالدقائق والثواني'],
+['alarm','🔔','المنبه','حدد وقتًا للتنبيه على هذا الجهاز'],
+['stopwatch','⏲️','ساعة الإيقاف','قس مدة أي نشاط'],
+['world','🌍','الوقت العالمي','اعرف الوقت في مدن العالم'],
+['sun','🌅','مدة النهار','احسب الشروق والغروب لموقعك'],
+['hours','⌚','حاسبة الساعات','احسب الفرق بين وقتين'],
+['sleep','🌙','حاسبة مدة النوم','احسب المدة بين النوم والاستيقاظ']];
+function renderItems(items,id){document.getElementById(id).innerHTML=items.map(x=>`<button class="tool" data-key="${x[0]}" data-name="${x[2]}"><span class="ico">${x[1]}</span><b>${x[2]}</b><p>${x[3]}</p></button>`).join('')}
+renderItems(dateItems,'dateTools');renderItems(timeItems,'timeTools');
+const $=s=>document.querySelector(s), modal=$('#modal'), body=$('#modalBody');
+function openTool(key,name){$('#modalTitle').textContent=name;body.innerHTML=tools[key]();modal.classList.add('show');if(key==='clock')startLiveInModal();if(key==='stopwatch'){} }
+function closeModal(){modal.classList.remove('show');clearInterval(modalTick);modalTick=null}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('click',e=>{let b=e.target.closest('.tool');if(b)openTool(b.dataset.key,b.dataset.name)});
+$('#search').addEventListener('input',e=>{let q=e.target.value.trim();document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('hidden',!b.textContent.includes(q)))});
+function dateField(id,label,val=''){return `<div class="field"><label>${label}</label><input type="date" id="${id}" value="${val}"></div>`}
+function val(id){return document.getElementById(id)?.value}
+function parseDate(s){if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
+function fmt(d,cal='gregory'){return new Intl.DateTimeFormat('ar-SA-u-ca-'+cal,{year:'numeric',month:'long',day:'numeric'}).format(d)}
+function diffParts(a,b){if(a>b)[a,b]=[b,a];let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return {y,m,d}}
+function daysBetween(a,b){return Math.round((b-a)/86400000)}
+function out(t){return `<div class="result">${t}</div>`}
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const tools={
+age:()=>`${dateField('dob','تاريخ الميلاد') }<button class="btn" onclick="calcAge()">احسب عمري</button><div id="res"></div>`,
+convert:()=>`<div class="field"><label>نوع التاريخ المدخل</label><select id="calType"><option value="gregory">ميلادي</option><option value="islamic-umalqura">هجري (أم القرى)</option></select></div><div class="field"><label>التاريخ</label><input id="convDate" type="date" value="${today()}"></div><button class="btn" onclick="convertDate()">تحويل التاريخ</button><div id="res"></div><p class="muted">يعتمد عرض التاريخ الهجري على تقويم أم القرى المتاح في المتصفح.</p>`,
+between:()=>`${dateField('d1','التاريخ الأول')}${dateField('d2','التاريخ الثاني')}<button class="btn" onclick="calcBetween(true)">احسب الفرق</button><div id="res"></div>`,
+countdown:()=>`${dateField('target','اختر الموعد') }<div class="field"><label>اسم المناسبة (اختياري)</label><input id="eventName" placeholder="مثلاً: الإجازة"></div><button class="btn" onclick="calcCountdown()">ابدأ الحساب</button><div id="res"></div>`,
+days:()=>`${dateField('d1','من تاريخ')}${dateField('d2','إلى تاريخ')}<button class="btn" onclick="calcDays()">احسب عدد الأيام</button><div id="res"></div>`,
+birthday:()=>`${dateField('dob','تاريخ الميلاد') }<button class="btn" onclick="calcBirthday()">اعرف عيد ميلادك القادم</button><div id="res"></div>`,
+clock:()=>`<div class="bigtime" id="modalClock">--:--:--</div><div class="result" id="modalClockDate" style="text-align:center"></div><p class="muted">الوقت حسب المنطقة الزمنية لجهازك.</p>`,
+timer:()=>`<div class="row"><div class="field"><label>الدقائق</label><input id="tm" type="number" min="0" max="999" value="1"></div><div class="field"><label>الثواني</label><input id="ts" type="number" min="0" max="59" value="0"></div></div><div class="bigtime" id="timerView">01:00</div><button class="btn" id="timerStart" onclick="timerStart()">ابدأ</button> <button class="btn secondary" onclick="timerReset()">إعادة ضبط</button>`,
+alarm:()=>`<div class="field"><label>وقت التنبيه</label><input id="alarmTime" type="time"></div><div class="field"><label>رسالة التنبيه</label><input id="alarmMsg" value="حان وقتك!"></div><button class="btn" onclick="setAlarm()">ضبط المنبه</button><div id="res"></div><p class="muted">اترك الصفحة مفتوحة ليعمل التنبيه. قد تمنع إعدادات الجهاز التنبيه عند إغلاق المتصفح.</p>`,
+stopwatch:()=>`<div class="bigtime" id="swView">00:00:00</div><button class="btn" onclick="swStart()">ابدأ</button> <button class="btn secondary" onclick="swPause()">إيقاف مؤقت</button> <button class="btn secondary" onclick="swReset()">إعادة</button><div id="res"></div>`,
+world:()=>`<div class="field"><label>اختر مدينة</label><select id="zone"><option value="Asia/Riyadh">الرياض</option><option value="Asia/Dubai">دبي</option><option value="Asia/Kuwait">الكويت</option><option value="Africa/Cairo">القاهرة</option><option value="Europe/Istanbul">إسطنبول</option><option value="Europe/London">لندن</option><option value="Europe/Paris">باريس</option><option value="America/New_York">نيويورك</option><option value="America/Los_Angeles">لوس أنجلوس</option><option value="Asia/Tokyo">طوكيو</option><option value="Asia/Kuala_Lumpur">كوالالمبور</option></select></div><div class="bigtime" id="worldView">--:--:--</div><div id="worldDate" class="result"></div>`,
+sun:()=>`<p class="muted">اسمح بالوصول إلى موقعك لحساب أوقات الشروق والغروب التقريبية.</p><button class="btn" onclick="sunCalc()">استخدم موقعي</button><div id="res"></div><p class="muted">تُحسب الأوقات فلكيًا بصورة تقريبية، وقد تختلف عن التقاويم المحلية.</p>`,
+hours:()=>`<div class="row"><div class="field"><label>من الساعة</label><input type="time" id="h1" value="09:00"></div><div class="field"><label>إلى الساعة</label><input type="time" id="h2" value="17:00"></div></div><button class="btn" onclick="calcHours()">احسب المدة</button><div id="res"></div><p class="muted">إذا كان وقت النهاية أسبق من البداية، يُفترض أنه في اليوم التالي.</p>`,
+sleep:()=>`<div class="row"><div class="field"><label>وقت النوم</label><input type="time" id="sleepAt" value="23:00"></div><div class="field"><label>وقت الاستيقاظ</label><input type="time" id="wakeAt" value="07:00"></div></div><button class="btn" onclick="calcSleep()">احسب مدة النوم</button><div id="res"></div>`
+};
+function calcAge(){let d=parseDate(val('dob'));if(!d)return $('#res').innerHTML=out('يرجى إدخال تاريخ الميلاد.');let now=new Date();now.setHours(12,0,0,0);if(d>now)return $('#res').innerHTML=out('تاريخ الميلاد لا يمكن أن يكون في المستقبل.');let p=diffParts(d,now),days=daysBetween(d,now);$('#res').innerHTML=out(`<strong>العمر الميلادي:</strong> ${p.y} سنة، ${p.m} شهر، ${p.d} يوم<br><strong>العمر الهجري التقريبي:</strong> ${fmt(d,'islamic-umalqura')} إلى اليوم ${fmt(now,'islamic-umalqura')}<br><strong>تاريخ الميلاد الهجري:</strong> ${fmt(d,'islamic-umalqura')}<br><strong>إجمالي الأيام:</strong> ${days.toLocaleString('ar-SA')} يوم`)}
+function convertDate(){let s=val('convDate'),type=val('calType');if(!s)return $('#res').innerHTML=out('اختر تاريخًا.');let d=parseDate(s);$('#res').innerHTML=out(`<strong>الميلادي:</strong> ${fmt(d)}<br><strong>الهجري:</strong> ${fmt(d,'islamic-umalqura')}`)}
+function calcBetween(showParts){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');let p=diffParts(a,b);$('#res').innerHTML=out(`${p.y} سنة، ${p.m} شهر، ${p.d} يوم<br>إجمالي المدة: ${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم`)}
+function calcDays(){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');$('#res').innerHTML=out(`الفارق بين التاريخين: <strong>${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم</strong>`)}
+function calcCountdown(){let d=parseDate(val('target'));if(!d)return $('#res').innerHTML=out('اختر الموعد.');let now=new Date();now.setHours(0,0,0,0);let n=daysBetween(now,d),name=val('eventName')||'الموعد';$('#res').innerHTML=out(n<0?`انقضى ${name} منذ ${Math.abs(n)} يوم.`:n===0?`${name} اليوم!`:`باقي على ${name}: <strong>${n} يوم</strong>.`)}
+function calcBirthday(){let d=parseDate(val('dob'));if(!d)return $('#res').innerHTML=out('أدخل تاريخ ميلادك.');let now=new Date(),next=new Date(now.getFullYear(),d.getMonth(),d.getDate());if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);let n=daysBetween(new Date(now.getFullYear(),now.getMonth(),now.getDate()),next);$('#res').innerHTML=out(`عيد ميلادك القادم: <strong>${fmt(next)}</strong><br>باقي ${n} يوم.`)}
+let modalTick=null,timerInt=null,swInt=null,swElapsed=0,swStartAt=0,alarmInt=null;
+function startLiveInModal(){let f=()=>{let d=new Date();$('#modalClock').textContent=d.toLocaleTimeString('ar-SA');$('#modalClockDate').textContent=fmt(d)+' — '+d.toLocaleDateString('ar-SA',{weekday:'long'})};f();modalTick=setInterval(f,1000)}
+function timerStart(){clearInterval(timerInt);let left=Number(val('tm'))*60+Number(val('ts'));if(left<=0)return;$('#timerStart').textContent='يعمل الآن';const tick=()=>{let m=Math.floor(left/60),s=left%60;$('#timerView').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(left<=0){clearInterval(timerInt);$('#timerStart').textContent='انتهى الوقت';beep();return}left--};tick();timerInt=setInterval(tick,1000)}
+function timerReset(){clearInterval(timerInt);$('#timerView').textContent='00:00';$('#timerStart').textContent='ابدأ'}
+function beep(){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(c.currentTime+.7)}catch(e){}}
+function setAlarm(){let t=val('alarmTime');if(!t)return $('#res').innerHTML=out('اختر وقت التنبيه.');clearInterval(alarmInt);let [h,m]=t.split(':').map(Number);$('#res').innerHTML=out(`تم ضبط المنبه على ${t}. اترك الصفحة مفتوحة.`);alarmInt=setInterval(()=>{let n=new Date();if(n.getHours()===h&&n.getMinutes()===m&&n.getSeconds()<2){beep();alert(val('alarmMsg')||'حان وقتك!');clearInterval(alarmInt)}},1000)}
+function swRender(){let n=swElapsed+(swInt?Date.now()-swStartAt:0),s=Math.floor(n/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;$('#swView').textContent=[h,m,ss].map(x=>String(x).padStart(2,'0')).join(':')}
+function swStart(){if(swInt)return;swStartAt=Date.now();swInt=setInterval(swRender,250)}
+function swPause(){if(swInt){swElapsed+=Date.now()-swStartAt;clearInterval(swInt);swInt=null;swRender()}}
+function swReset(){swPause();swElapsed=0;swRender()}
+function worldTick(){let z=val('zone'),d=new Date();$('#worldView').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);$('#worldDate').textContent=new Intl.DateTimeFormat('ar-SA',{timeZone:z,dateStyle:'full'}).format(d)}
+function sunCalc(){if(!navigator.geolocation)return $('#res').innerHTML=out('المتصفح لا يدعم تحديد الموقع.');navigator.geolocation.getCurrentPosition(pos=>{let lat=pos.coords.latitude,lon=pos.coords.longitude,d=new Date(),N=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000),lngHour=lon/15;function calc(rise){let t=N+((rise?6:18)-lngHour)/24,M=.9856*t-3.289,L=(M+1.916*Math.sin(M*Math.PI/180)+.020*Math.sin(2*M*Math.PI/180)+282.634)%360,RA=(Math.atan(.91764*Math.tan(L*Math.PI/180))*180/Math.PI+360)%360;RA+=(Math.floor(L/90)*90-Math.floor(RA/90)*90);RA/=15;let sinDec=.39782*Math.sin(L*Math.PI/180),cosDec=Math.cos(Math.asin(sinDec)),cosH=(Math.cos(90.833*Math.PI/180)-sinDec*Math.sin(lat*Math.PI/180))/(cosDec*Math.cos(lat*Math.PI/180));if(cosH>1||cosH< -1)return null;let H=(rise?360-Math.acos(cosH)*180/Math.PI:Math.acos(cosH)*180/Math.PI)/15,T=H+RA-.06571*t-6.622,UT=(T-lngHour+24)%24;return `${String(Math.floor(UT)).padStart(2,'0')}:${String(Math.floor((UT%1)*60)).padStart(2,'0')}`}let rise=calc(true),set=calc(false);$('#res').innerHTML=out(rise&&set?`الشروق التقريبي (UTC): <strong>${rise}</strong><br>الغروب التقريبي (UTC): <strong>${set}</strong><br><span class="muted">الأوقات معروضة بتوقيت UTC لتجنب افتراض المنطقة الزمنية.</span>`:'تعذر حساب الشروق والغروب لهذا الموقع في هذا اليوم.')},()=>$('#res').innerHTML=out('تعذر الوصول إلى موقعك. تحقق من أذونات الموقع.'))}
+function calcHours(){let a=val('h1'),b=val('h2');if(!a||!b)return $('#res').innerHTML=out('أدخل الوقتين.');let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),mins=bh*60+bm-(ah*60+am);if(mins<0)mins+=1440;$('#res').innerHTML=out(`المدة: <strong>${Math.floor(mins/60)} ساعة و${mins%60} دقيقة</strong>`)}
+function calcSleep(){let a=val('sleepAt'),b=val('wakeAt');if(!a||!b)return $('#res').innerHTML=out('أدخل الوقتين.');let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),mins=bh*60+bm-(ah*60+am);if(mins<=0)mins+=1440;$('#res').innerHTML=out(`مدة النوم: <strong>${Math.floor(mins/60)} ساعة و${mins%60} دقيقة</strong>`)}
+function updateTop(){let d=new Date();$('#todayDate').textContent=d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'});$('#hijriDate').textContent=fmt(d,'islamic-umalqura');$('#liveClock').textContent=d.toLocaleTimeString('ar-SA')}
+setInterval(updateTop,1000);updateTop();
+setInterval(()=>{if(modal.classList.contains('show')&&$('#zone'))worldTick()},1000);
+</script>
+</body></html>
