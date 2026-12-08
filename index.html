@@ -197,6 +197,14 @@ if(!d)return $('#res').innerHTML=out('يرجى إدخال تاريخ الميل�
 function convertDate(){let s=val('convDate'),type=val('calType');if(!s)return $('#res').innerHTML=out('اختر تاريخًا.');let d=parseDate(s);$('#res').innerHTML=out(`<strong>الميلادي:</strong> ${fmt(d)}<br><strong>الهجري:</strong> ${fmt(d,'islamic-umalqura')}`)}
 function calcBetween(showParts){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');let p=diffParts(a,b);$('#res').innerHTML=out(`${p.y} سنة، ${p.m} شهر، ${p.d} يوم<br>إجمالي المدة: ${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم`)}
 function calcDays(){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');$('#res').innerHTML=out(`الفارق بين التاريخين: <strong>${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم</strong>`)}
+function calcWeeks(){
+let a=parseDate(val('w1')),b=parseDate(val('w2'));
+if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');
+let total=Math.abs(daysBetween(a,b));
+let weeks=Math.floor(total/7);
+let remaining=total%7;
+$('#res').innerHTML=out(`الفارق بين التاريخين: <strong>${weeks} أسبوع و${remaining} يوم</strong><br>إجمالي المدة: ${total} يوم`);
+}  
 function calcCountdown(){let d=parseDate(val('target'));if(!d)return $('#res').innerHTML=out('اختر الموعد.');let now=new Date();now.setHours(0,0,0,0);let n=daysBetween(now,d),name=val('eventName')||'الموعد';$('#res').innerHTML=out(n<0?`انقضى ${name} منذ ${Math.abs(n)} يوم.`:n===0?`${name} اليوم!`:`باقي على ${name}: <strong>${n} يوم</strong>.`)}
 function calcBirthday(){let d=parseDate(val('dob'));if(!d)return $('#res').innerHTML=out('أدخل تاريخ ميلادك.');let now=new Date(),next=new Date(now.getFullYear(),d.getMonth(),d.getDate());if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);let n=daysBetween(new Date(now.getFullYear(),now.getMonth(),now.getDate()),next);$('#res').innerHTML=out(`عيد ميلادك القادم: <strong>${fmt(next)}</strong><br>باقي ${n} يوم.`)}
 let modalTick=null,timerInt=null,swInt=null,swElapsed=0,swStartAt=0,alarmInt=null;
