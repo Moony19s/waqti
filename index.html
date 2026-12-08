@@ -225,7 +225,7 @@ function calcWorkdays(){
 let a=parseDate(val('startWork')),b=parseDate(val('endWork'));
 if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');
 if(a>b)return $('#res').innerHTML=out('يجب أن يكون تاريخ البداية قبل تاريخ النهاية.');
-let holidays=(val('holidays')||'').split(',').map(x=>x.trim()).filter(Boolean);
+let holidays=(val('holidays')||'').split(',').map(normalizeHolidayDate).filter(Boolean);
 let count=0;
 let current=new Date(a);
 while(current<=b){
