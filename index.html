@@ -207,6 +207,20 @@ let weeks=Math.floor(total/7);
 let remaining=total%7;
 $('#res').innerHTML=out(`الفارق بين التاريخين: <strong>${weeks} أسبوع و${remaining} يوم</strong><br>إجمالي المدة: ${total} يوم`);
 }  
+function normalizeHolidayDate(s){
+s=s.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'');
+let p=s.split(/[-/]/);
+if(p.length!==3)return null;
+let y,m,d;
+if(p[0].length===4){
+[y,m,d]=p.map(Number);
+}else{
+[d,m,y]=p.map(Number);
+}
+let date=new Date(y,m-1,d);
+if(!y||!m||!d||date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)return null;
+return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}  
 function calcWorkdays(){
 let a=parseDate(val('startWork')),b=parseDate(val('endWork'));
 if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');
