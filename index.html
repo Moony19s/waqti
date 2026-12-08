@@ -241,6 +241,7 @@ $('#res').innerHTML=out(`عدد أيام العمل: <strong>${count} يوم</st
 }  
 function calcWeekday(){
 let date=parseDate(val('weekdayDate'));
+if(typeof date==='string')date=new Date(date+'T00:00:00');
 if(!date)return $('#res').innerHTML=out('أدخل تاريخًا صحيحًا.');
 let days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 $('#res').innerHTML=out(`اليوم هو: <strong>${days[date.getDay()]}</strong>`);
