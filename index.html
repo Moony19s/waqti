@@ -211,13 +211,7 @@ $('#res').innerHTML=out(`<strong>التاريخ الهجري:</strong> ${fmt(d,'
 $('#res').innerHTML=out(`<strong>التاريخ الميلادي:</strong> ${fmt(d)}`);
 }
 }  
-if(!d)return $('#res').innerHTML=out('أدخل تاريخًا صحيحًا.');
-if(type==='islamic-umalqura'){
-$('#res').innerHTML=out(`<strong>التاريخ الهجري:</strong> ${fmt(d,'islamic-umalqura')}`);
-}else{
-$('#res').innerHTML=out(`<strong>التاريخ الميلادي:</strong> ${fmt(d)}`);
-}
-}
+
 
 function calcBetween(showParts){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');let p=diffParts(a,b);$('#res').innerHTML=out(`${p.y} سنة، ${p.m} شهر، ${p.d} يوم<br>إجمالي المدة: ${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم`)}
 function calcDays(){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');$('#res').innerHTML=out(`الفارق بين التاريخين: <strong>${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم</strong>`)}
