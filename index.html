@@ -199,7 +199,19 @@ if(!d)return $('#res').innerHTML=out('يرجى إدخال تاريخ الميل�
     $('#res').innerHTML=out(`<strong>العمر الميلادي:</strong> ${p.y} سنة، ${p.m} شهر، ${p.d} يوم<br><strong>العمر الهجري:</strong> ${h.y} سنة، ${h.m} شهر، ${h.d} يوم<br><strong>تاريخ الميلاد الهجري:</strong> ${fmt(d,'islamic-umalqura')}<br><strong>تاريخ اليوم الهجري:</strong> ${fmt(now,'islamic-umalqura')}<br><strong>إجمالي الأيام:</strong> ${days.toLocaleString('ar-SA')} يوم`);
   }catch(e){$('#res').innerHTML=out('تعذر حساب العمر الهجري في هذا المتصفح. يرجى تحديث المتصفح أو تجربة Chrome.');}
 }
-function convertDate(){let s=val('convDate'),type=val('calType');if(!s)return $('#res').innerHTML=out('اختر تاريخًا.');let d=parseDate(s);$('#res').innerHTML=out(`<strong>الميلادي:</strong> ${fmt(d)}<br><strong>الهجري:</strong> ${fmt(d,'islamic-umalqura')}`)}
+
+function convertDate(){
+let s=val('convDate'),type=val('calType');
+if(!s)return $('#res').innerHTML=out('اختر تاريخًا.');
+let d=parseDate(s);
+if(!d)return $('#res').innerHTML=out('أدخل تاريخًا صحيحًا.');
+if(type==='islamic-umalqura'){
+$('#res').innerHTML=out(`<strong>التاريخ الهجري:</strong> ${fmt(d,'islamic-umalqura')}`);
+}else{
+$('#res').innerHTML=out(`<strong>التاريخ الميلادي:</strong> ${fmt(d)}`);
+}
+}
+
 function calcBetween(showParts){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');let p=diffParts(a,b);$('#res').innerHTML=out(`${p.y} سنة، ${p.m} شهر، ${p.d} يوم<br>إجمالي المدة: ${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم`)}
 function calcDays(){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');$('#res').innerHTML=out(`الفارق بين التاريخين: <strong>${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم</strong>`)}
 function calcWeeks(){
