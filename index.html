@@ -207,6 +207,21 @@ let weeks=Math.floor(total/7);
 let remaining=total%7;
 $('#res').innerHTML=out(`الفارق بين التاريخين: <strong>${weeks} أسبوع و${remaining} يوم</strong><br>إجمالي المدة: ${total} يوم`);
 }  
+function calcWorkdays(){
+let a=parseDate(val('startWork')),b=parseDate(val('endWork'));
+if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');
+if(a>b)return $('#res').innerHTML=out('يجب أن يكون تاريخ البداية قبل تاريخ النهاية.');
+let holidays=(val('holidays')||'').split(',').map(x=>x.trim()).filter(Boolean);
+let count=0;
+let current=new Date(a);
+while(current<=b){
+let day=current.getDay();
+let date=current.getFullYear()+'-'+String(current.getMonth()+1).padStart(2,'0')+'-'+String(current.getDate()).padStart(2,'0');
+if(day!==5&&day!==6&&!holidays.includes(date))count++;
+current.setDate(current.getDate()+1);
+}
+$('#res').innerHTML=out(`عدد أيام العمل: <strong>${count} يوم</strong>`);
+}  
 function calcCountdown(){let d=parseDate(val('target'));if(!d)return $('#res').innerHTML=out('اختر الموعد.');let now=new Date();now.setHours(0,0,0,0);let n=daysBetween(now,d),name=val('eventName')||'الموعد';$('#res').innerHTML=out(n<0?`انقضى ${name} منذ ${Math.abs(n)} يوم.`:n===0?`${name} اليوم!`:`باقي على ${name}: <strong>${n} يوم</strong>.`)}
 function calcBirthday(){let d=parseDate(val('dob'));if(!d)return $('#res').innerHTML=out('أدخل تاريخ ميلادك.');let now=new Date(),next=new Date(now.getFullYear(),d.getMonth(),d.getDate());if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);let n=daysBetween(new Date(now.getFullYear(),now.getMonth(),now.getDate()),next);$('#res').innerHTML=out(`عيد ميلادك القادم: <strong>${fmt(next)}</strong><br>باقي ${n} يوم.`)}
 let modalTick=null,timerInt=null,swInt=null,swElapsed=0,swStartAt=0,alarmInt=null;
