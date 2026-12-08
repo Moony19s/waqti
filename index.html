@@ -110,6 +110,7 @@ countdown:()=>`${dateField('target','اختر الموعد') }<div class="field"
 days:()=>`${dateField('d1','من تاريخ')}${dateField('d2','إلى تاريخ')}<button class="btn" onclick="calcDays()">احسب عدد الأيام</button><div id="res"></div>`,
 weeks:()=>`${dateField('w1','من تاريخ')}${dateField('w2','إلى تاريخ')}<button class="btn" onclick="calcWeeks()">احسب عدد الأسابيع</button><div id="res"></div>`,  
 workdays:()=>`${dateField('startWork','من تاريخ')}${dateField('endWork','إلى تاريخ')}<label>تواريخ الإجازات الإضافية (اختياري)</label><input type="text" id="holidays" placeholder="مثال: 2026-12-10, 2026-12-15"><button class="btn" onclick="calcWorkdays()">احسب أيام العمل</button><div id="res"></div>`,  
+weekday:()=>`${dateField('weekdayDate','أدخل التاريخ')}<button class="btn" onclick="calcWeekday()">اعرف يوم الأسبوع</button><div id="res"></div>`,  
 weekday:()=>`${dateField('weekdayDate','أدخل التاريخ') }<button class="btn" onclick="calcWeekday()">اعرف يوم الأسبوع</button><div id="res"></div>`,  
 birthday:()=>`${dateField('dob','تاريخ الميلاد') }<button class="btn" onclick="calcBirthday()">اعرف عيد ميلادك القادم</button><div id="res"></div>`,
 clock:()=>`<div class="bigtime" id="modalClock">--:--:--</div><div class="result" id="modalClockDate" style="text-align:center"></div><p class="muted">الوقت حسب المنطقة الزمنية لجهازك.</p>`,
