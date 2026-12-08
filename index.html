@@ -239,6 +239,12 @@ current.setDate(current.getDate()+1);
 }
 $('#res').innerHTML=out(`عدد أيام العمل: <strong>${count} يوم</strong>`);
 }  
+function calcWeekday(){
+let date=parseDate(val('weekdayDate'));
+if(!date)return $('#res').innerHTML=out('أدخل تاريخًا صحيحًا.');
+let days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+$('#res').innerHTML=out(`اليوم هو: <strong>${days[date.getDay()]}</strong>`);
+}  
 function calcCountdown(){let d=parseDate(val('target'));if(!d)return $('#res').innerHTML=out('اختر الموعد.');let now=new Date();now.setHours(0,0,0,0);let n=daysBetween(now,d),name=val('eventName')||'الموعد';$('#res').innerHTML=out(n<0?`انقضى ${name} منذ ${Math.abs(n)} يوم.`:n===0?`${name} اليوم!`:`باقي على ${name}: <strong>${n} يوم</strong>.`)}
 function calcBirthday(){let d=parseDate(val('dob'));if(!d)return $('#res').innerHTML=out('أدخل تاريخ ميلادك.');let now=new Date(),next=new Date(now.getFullYear(),d.getMonth(),d.getDate());if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);let n=daysBetween(new Date(now.getFullYear(),now.getMonth(),now.getDate()),next);$('#res').innerHTML=out(`عيد ميلادك القادم: <strong>${fmt(next)}</strong><br>باقي ${n} يوم.`)}
 let modalTick=null,timerInt=null,swInt=null,swElapsed=0,swStartAt=0,alarmInt=null;
