@@ -277,17 +277,32 @@ if(!d)return $('#res').innerHTML=out('يرجى إدخال تاريخ الميل�
   }catch(e){$('#res').innerHTML=out('تعذر حساب العمر الهجري في هذا المتصفح. يرجى تحديث المتصفح أو تجربة Chrome.');}
 }
 
+
 function convertDate(){
-let s=val('convDate'),type=val('calType');
+let type=val('calType');
+
+if(type==='gregory'){
+let s=val('convDate');
 if(!s)return $('#res').innerHTML=out('اختر تاريخًا.');
+
 let d=parseDate(s);
 if(!d)return $('#res').innerHTML=out('أدخل تاريخًا صحيحًا.');
-if(type==='islamic-umalqura'){
+
 $('#res').innerHTML=out(`<strong>التاريخ الهجري:</strong> ${fmt(d,'islamic-umalqura')}`);
+
 }else{
+let y=Number(val('hijriYear'));
+let m=Number(val('hijriMonth'));
+let day=Number(val('hijriDay'));
+
+if(!y||!m||!day)return $('#res').innerHTML=out('اختر التاريخ الهجري.');
+
+let d=hijriToGregorian(y,m,day);
+if(!d)return $('#res').innerHTML=out('التاريخ الهجري غير صحيح.');
+
 $('#res').innerHTML=out(`<strong>التاريخ الميلادي:</strong> ${fmt(d)}`);
 }
-}  
+}
 
 
 function calcBetween(showParts){let a=parseDate(val('d1')),b=parseDate(val('d2'));if(!a||!b)return $('#res').innerHTML=out('أدخل التاريخين.');let p=diffParts(a,b);$('#res').innerHTML=out(`${p.y} سنة، ${p.m} شهر، ${p.d} يوم<br>إجمالي المدة: ${Math.abs(daysBetween(a,b)).toLocaleString('ar-SA')} يوم`)}
