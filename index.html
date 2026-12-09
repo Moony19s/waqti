@@ -98,6 +98,7 @@ function dateField(id,label,val=''){return `<div class="field"><label>${label}</
 function val(id){return document.getElementById(id)?.value}
 function parseDate(s){if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
 function fmt(d,cal='gregory'){return new Intl.DateTimeFormat('ar-SA-u-ca-'+cal,{year:'numeric',month:'long',day:'numeric'}).format(d)}
+
 function hijriToGregorian(y,m,d){
 const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{
 year:'numeric',
@@ -117,7 +118,62 @@ return new Date(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate());
 }
 }
 return null;
-} 
+}
+
+function updateCalendarMode(){
+let type=val('calType');
+$('#gregoryPicker').style.display=type==='gregory'?'':'none';
+$('#hijriPicker').style.display=type==='islamic-umalqura'?'':'none';
+if(type==='islamic-umalqura')initHijriPicker();
+}
+
+const hijriMonthNames=[
+'محرم','صفر','ربيع الأول','ربيع الآخر',
+'جمادى الأولى','جمادى الآخرة','رجب','شعبان',
+'رمضان','شوال','ذو القعدة','ذو الحجة'
+];
+
+function initHijriPicker(){
+let f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{
+year:'numeric',month:'numeric',day:'numeric',
+timeZone:'Asia/Riyadh'
+});
+let p={};
+f.formatToParts(new Date()).forEach(x=>{
+if(x.type!=='literal')p[x.type]=Number(x.value);
+});
+
+let y=$('#hijriYear'),m=$('#hijriMonth');
+if(!y.value)y.value=p.year;
+
+let oldMonth=m.value;
+m.innerHTML=hijriMonthNames.map((name,i)=>
+`<option value="${i+1}">${name}</option>`
+).join('');
+m.value=oldMonth||String(p.month);
+
+y.onchange=updateHijriDays;
+m.onchange=updateHijriDays;
+updateHijriDays();
+}
+
+function updateHijriDays(){
+let y=Number($('#hijriYear').value);
+let m=Number($('#hijriMonth').value);
+let daySelect=$('#hijriDay');
+
+if(!y||!m)return;
+
+let max=hijriToGregorian(y,m,30)?30:29;
+let oldDay=Number(daySelect.value)||1;
+
+daySelect.innerHTML=Array.from({length:max},(_,i)=>
+`<option value="${i+1}">${i+1}</option>`
+).join('');
+
+daySelect.value=String(Math.min(oldDay,max));
+}
+
 function diffParts(a,b){if(a>b)[a,b]=[b,a];let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return {y,m,d}}
 function daysBetween(a,b){return Math.round((b-a)/86400000)}
 function out(t){return `<div class="result">${t}</div>`}
