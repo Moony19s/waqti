@@ -364,6 +364,52 @@ function swPause(){if(swInt){swElapsed+=Date.now()-swStartAt;clearInterval(swInt
 function swReset(){swPause();swElapsed=0;swRender()}
 function worldTick(){let z=val('zone'),d=new Date();$('#worldView').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);$('#worldDate').textContent=new Intl.DateTimeFormat('ar-SA',{timeZone:z,dateStyle:'full'}).format(d)}
 function sunCalc(){if(!navigator.geolocation)return $('#res').innerHTML=out('المتصفح لا يدعم تحديد الموقع.');navigator.geolocation.getCurrentPosition(pos=>{let lat=pos.coords.latitude,lon=pos.coords.longitude,d=new Date(),N=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000),lngHour=lon/15;function calc(rise){let t=N+((rise?6:18)-lngHour)/24,M=.9856*t-3.289,L=(M+1.916*Math.sin(M*Math.PI/180)+.020*Math.sin(2*M*Math.PI/180)+282.634)%360,RA=(Math.atan(.91764*Math.tan(L*Math.PI/180))*180/Math.PI+360)%360;RA+=(Math.floor(L/90)*90-Math.floor(RA/90)*90);RA/=15;let sinDec=.39782*Math.sin(L*Math.PI/180),cosDec=Math.cos(Math.asin(sinDec)),cosH=(Math.cos(90.833*Math.PI/180)-sinDec*Math.sin(lat*Math.PI/180))/(cosDec*Math.cos(lat*Math.PI/180));if(cosH>1||cosH< -1)return null;let H=(rise?360-Math.acos(cosH)*180/Math.PI:Math.acos(cosH)*180/Math.PI)/15,T=H+RA-.06571*t-6.622,UT=(T-lngHour+24)%24;return `${String(Math.floor(UT)).padStart(2,'0')}:${String(Math.floor((UT%1)*60)).padStart(2,'0')}`}let rise=calc(true),set=calc(false);$('#res').innerHTML=out(rise&&set?`الشروق التقريبي (UTC): <strong>${rise}</strong><br>الغروب التقريبي (UTC): <strong>${set}</strong><br><span class="muted">الأوقات معروضة بتوقيت UTC لتجنب افتراض المنطقة الزمنية.</span>`:'تعذر حساب الشروق والغروب لهذا الموقع في هذا اليوم.')},()=>$('#res').innerHTML=out('تعذر الوصول إلى موقعك. تحقق من أذونات الموقع.'))}
+
+async function sunCityCalc(){
+  let city=val('sunCity')?.trim();
+  if(!city)return $('#res').innerHTML=out('يرجى إدخال اسم المدينة.');
+
+  $('#res').innerHTML=out('جارٍ البحث عن المدينة وحساب الأوقات...');
+
+  try{
+    let g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=ar&format=json');
+    let gd=await g.json();
+
+    if(!gd.results?.length)
+      return $('#res').innerHTML=out('لم نعثر على المدينة. جرّب كتابة اسمها مع الدولة.');
+
+    let place=gd.results[0];
+    let mode=val('sunTimeMode');
+    let zone=mode==='utc'?'GMT':(place.timezone||'auto');
+
+    let url='https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+'&daily=sunrise,sunset&timezone='+encodeURIComponent(zone)+'&forecast_days=1';
+
+    let r=await fetch(url);
+    let data=await r.json();
+
+    if(!data.daily?.sunrise?.[0]||!data.daily?.sunset?.[0])
+      return $('#res').innerHTML=out('تعذر الحصول على أوقات الشروق والغروب.');
+
+    let rise=data.daily.sunrise[0].split('T')[1].slice(0,5);
+    let set=data.daily.sunset[0].split('T')[1].slice(0,5);
+
+    let a=rise.split(':').map(Number);
+    let b=set.split(':').map(Number);
+    let duration=(b[0]*60+b[1])-(a[0]*60+a[1]);
+
+    $('#res').innerHTML=out(
+      `<strong>${place.name}, ${place.country}</strong><br>
+      الشروق: <strong>${rise}</strong><br>
+      الغروب: <strong>${set}</strong><br>
+      مدة النهار: <strong>${Math.floor(duration/60)} ساعة و${duration%60} دقيقة</strong><br>
+      <span class="muted">المنطقة الزمنية: ${zone}</span><br>
+      <span class="muted">المصدر: Open-Meteo</span>`
+    );
+  }catch(e){
+    $('#res').innerHTML=out('حدث خطأ أثناء الاتصال بالخدمة. حاول مرة أخرى.');
+  }
+}
+  
 function calcHours(){let a=val('h1'),b=val('h2');if(!a||!b)return $('#res').innerHTML=out('أدخل الوقتين.');let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),mins=bh*60+bm-(ah*60+am);if(mins<0)mins+=1440;$('#res').innerHTML=out(`المدة: <strong>${Math.floor(mins/60)} ساعة و${mins%60} دقيقة</strong>`)}
 function calcSleep(){let a=val('sleepAt'),b=val('wakeAt');if(!a||!b)return $('#res').innerHTML=out('أدخل الوقتين.');let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),mins=bh*60+bm-(ah*60+am);if(mins<=0)mins+=1440;$('#res').innerHTML=out(`مدة النوم: <strong>${Math.floor(mins/60)} ساعة و${mins%60} دقيقة</strong>`)}
 function updateTop(){let d=new Date();$('#todayDate').textContent=d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'});$('#hijriDate').textContent=fmt(d,'islamic-umalqura');$('#liveClock').textContent=d.toLocaleTimeString('ar-SA')}
