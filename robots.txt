@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moony19s.github.io/waqti/sitemap.xml
