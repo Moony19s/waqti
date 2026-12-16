@@ -220,7 +220,8 @@ function hijriAge(birth,today){
   if(months<0)return {y:0,m:0,d:0};
   return {y:Math.floor(months/12),m:months%12,d:days};
 }
-  function ageForm(){
+  
+function ageForm(){
  const hy=hijriParts(new Date()).y;
  const months=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
  return `
@@ -239,8 +240,16 @@ function hijriAge(birth,today){
  <select id="hYear">${Array.from({length:201},(_,i)=>1300+i).map(y=>`<option value="${y}" ${y===hy?'selected':''}>${y}</option>`).join('')}</select></div>
  </div>
  <button class="btn" onclick="calcAge()">احسب عمري</button>
- <div id="res"></div>`;
+ <div id="res"></div>
+ <details class="usage-guide">
+ <summary>كيفية الاستخدام</summary>
+ <p>1. اختر نوع التقويم: ميلادي أو هجري.</p>
+ <p>2. أدخل تاريخ ميلادك.</p>
+ <p>3. اضغط على زر «احسب عمري» لعرض النتيجة.</p>
+ <p>يمكنك تغيير نوع التقويم في أي وقت وإعادة الحساب.</p>
+ </details>`;
 }
+
 function toggleAgeCalendar(){
  const h=val('ageCalendar')==='hijri';
  $('#ageGreg').classList.toggle('hidden',h);
