@@ -135,7 +135,22 @@ function closeModal(){modal.classList.remove('show');clearInterval(modalTick);mo
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('click',e=>{let b=e.target.closest('.tool');if(b)openTool(b.dataset.key,b.dataset.name)});
 $('#search').addEventListener('input',e=>{let q=e.target.value.trim();document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('hidden',!b.textContent.includes(q)))});
-function dateField(id,label,val=''){return `<div class="field"><label>${label}</label><input type="text" id="${id}" value="${val}" placeholder="يوم / شهر / سنة" inputmode="numeric" dir="ltr" style="direction:ltr;text-align:center" maxlength="10"></div>`}function parseDate(s){if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
+function dateField(id,label,val=''){return `<div class="field"><label>${label}</label><input type="text" id="${id}" value="${val}" placeholder="يوم / شهر / سنة" inputmode="numeric" dir="ltr" style="direction:ltr;text-align:center" maxlength="10"></div>`}function parseDate(s){
+if(!s)return null;
+s=s.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+let p,y,m,d;
+if(s.includes('/')){
+p=s.split('/').map(Number);
+[d,m,y]=p;
+}else{
+p=s.split('-').map(Number);
+[y,m,d]=p;
+}
+if(p.length!==3||!y||!m||!d)return null;
+let date=new Date(y,m-1,d,12);
+if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)return null;
+return date;
+}
 function fmt(d,cal='gregory'){return new Intl.DateTimeFormat('ar-SA-u-ca-'+cal,{year:'numeric',month:'long',day:'numeric'}).format(d)}
 
 function hijriToGregorian(y,m,d){
