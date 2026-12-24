@@ -135,7 +135,7 @@ function closeModal(){modal.classList.remove('show');clearInterval(modalTick);mo
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('click',e=>{let b=e.target.closest('.tool');if(b)openTool(b.dataset.key,b.dataset.name)});
 $('#search').addEventListener('input',e=>{let q=e.target.value.trim();document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('hidden',!b.textContent.includes(q)))});
-function dateField(id,label,val=''){return `<div class="field"><label>${label}</label><input type="date" id="${id}" value="${val}"></div>`}function parseDate(s){if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}if(!s)return null;
+function dateField(id,label,val=''){return `<div class="field"><label>${label}</label><input type="date" id="${id}" value="${val}"></div>`}function parseDate(s){if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
 s=s.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 let p,y,m,d;
 if(s.includes('/')){
