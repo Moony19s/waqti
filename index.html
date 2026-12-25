@@ -67,7 +67,29 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     margin-left: 0;
     margin-right: auto;
 }
+.date-control {
+    position: relative;
+    width: 100%;
+}
 
+.date-placeholder {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    direction: rtl;
+    color: #777;
+    pointer-events: none;
+}
+
+.date-control input:not(.has-value)::-webkit-datetime-edit {
+    color: transparent;
+}
+
+.date-control input:focus + .date-placeholder,
+.date-control input.has-value + .date-placeholder {
+    display: none;
+}
 </style>  
 </style>
 </head>
